@@ -1,0 +1,18 @@
+# VM disks, ISOs, and other large binaries
+*.iso
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.sav
+
+# Packet captures (may contain personal data)
+*.pcap
+*.pcapng
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
