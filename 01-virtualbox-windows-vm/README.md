@@ -1,5 +1,7 @@
 # Lab 01: Windows 11 VM in VirtualBox
 
+**Status: in progress.** The VM is built. Verification results and screenshots still need to be added.
+
 Set up Oracle VirtualBox and installed Windows 11 as a guest VM. This VM becomes the domain client in later labs.
 
 ## Goal
@@ -10,9 +12,9 @@ Set up Oracle VirtualBox and installed Windows 11 as a guest VM. This VM becomes
 
 ## Setup
 
-| VM | OS | vCPU | RAM | Disk | Network adapter |
-|----|----|------|-----|------|-----------------|
-| Windows11-64bit | Windows 11 (64-bit) | TODO | 4 GB (4096 MB) | TODO GB | NAT |
+| VM | OS | RAM | Network adapter |
+|----|----|-----|-----------------|
+| Windows11-64bit | Windows 11 (64-bit) | 4 GB (4096 MB) | NAT |
 
 ## Steps
 
@@ -25,24 +27,17 @@ Set up Oracle VirtualBox and installed Windows 11 as a guest VM. This VM becomes
 7. Opened Microsoft Edge in the VM to confirm Internet access.
 8. Shut down the VM, opened **Settings → Storage**, and removed the "Unattended" image attachment.
 
-## Verification
+## Verification plan
 
-| Check | Command / action | Result |
-|-------|------------------|--------|
-| Virtualization enabled on host | Task Manager → Performance → CPU → "Virtualization" | TODO |
-| VM boots to Windows 11 | Start VM | TODO |
-| Internet access | Open a website in Edge | TODO |
-| Network settings | `ipconfig /all` in the VM | TODO (NAT gives a 10.0.2.x address) |
-
-Screenshots: [`screenshots/`](screenshots/)
-
-## Troubleshooting
-
-1. TODO
+| Check | Command / action | Expected result |
+|-------|------------------|-----------------|
+| Virtualization enabled on host | Task Manager → Performance → CPU → "Virtualization" | Enabled |
+| VM boots to Windows 11 | Start VM | Windows desktop loads |
+| Internet access | Open a website in Edge | Page loads |
+| Network settings | `ipconfig /all` in the VM | A 10.0.2.x address from NAT |
 
 ## Takeaways
 
 - Hardware virtualization has to be enabled in firmware before VirtualBox can run 64-bit guests well.
 - Windows 11 needs TPM 2.0 and Secure Boot, so the VM must use EFI with a virtual TPM.
 - The "Unattended" image is a temporary install disk; removing it after setup keeps the VM's storage clean.
-- TODO: anything else you noticed
